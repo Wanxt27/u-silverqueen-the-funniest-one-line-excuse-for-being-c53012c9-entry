@@ -24,6 +24,9 @@ function validate(text: string): void {
   if (chars < 1 || chars > MAX_CHARS) {
     throw new Error(`entry must be 1-${MAX_CHARS} characters, got ${chars}`);
   }
+  if (/\t| {2,}/.test(text)) {
+    throw new Error("entry must use single spaces, no tabs");
+  }
   if (text.trim().length === 0) {
     throw new Error("entry must not be only white space");
   }
@@ -34,4 +37,4 @@ validate(line);
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), line + "\n", "utf8");
-console.log(line);
+console.log(`wrote entry.txt (${[...line].length} chars)`);
