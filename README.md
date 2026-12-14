@@ -21,3 +21,5 @@ directory if needed, and writes the single line to `entry.txt` inside
 `OUTPUT_DIR` (default `/output`).
 
 Validation mirrors the 1-140 character single-line gate.
+
+Validation mirrors the single-line character gate.
