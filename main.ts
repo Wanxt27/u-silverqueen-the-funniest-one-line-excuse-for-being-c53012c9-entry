@@ -13,7 +13,7 @@ const MAX_CHARS = 140;
 const line =
   "Sorry I'm late — I was ready early, then sat on my bed for 'one minute' and that minute brought its whole family.";
 
-function validate(text: string): void {
+function validate(text: string): number {
   if (/[\r\n]/.test(text)) {
     throw new Error("entry must be a single line");
   }
@@ -30,11 +30,12 @@ function validate(text: string): void {
   if (text.trim().length === 0) {
     throw new Error("entry must not be only white space");
   }
+  return chars;
 }
 
-validate(line);
+const charCount = validate(line);
 
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), line + "\n", "utf8");
-console.log(`wrote entry.txt (${[...line].length} chars)`);
+console.log(`wrote entry.txt (${charCount} chars)`);
